@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<title>First Solo — A Field Guide for New Pilots</title>
+<meta name="description" content="An interactive field guide for beginner pilots: the path to your licence, how an aircraft flies, the instrument panel, radio procedure, safety, cost and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b1018'/><path d='M50 14 L56 44 L88 56 L88 62 L56 56 L54 78 L64 84 L64 88 L50 85 L36 88 L36 84 L46 78 L44 56 L12 62 L12 56 L44 44 Z' fill='%23b8955a'/></svg>">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <a href="#top" class="brand">First <i>Solo</i></a>
+  <nav id="menu">
+    <a href="#journey">The Path</a>
+    <a href="#forces">Flight</a>
+    <a href="#cockpit">Panel</a>
+    <a href="#radio">Radio</a>
+    <a href="#safety">Safety</a>
+    <a href="#cost">Cost</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<!-- Altitude tape (follows the whole page) -->
+<aside class="tape" aria-hidden="true">
+  <div class="tape-scale"><div class="tape-ticks" id="tapeTicks"></div></div>
+  <div class="tape-box"><b id="tapeAlt">0</b><span>FT</span></div>
+  <div class="tape-phase" id="tapePhase">TAXI</div>
+</aside>
+
+<main id="top">
+
+<!-- ================= TAKEOFF (scroll-scrubbed) ================= -->
+<section class="takeoff dark" id="takeoff">
+  <div class="stage">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#070b13"/><stop offset=".45" stop-color="#16223a"/>
+          <stop offset=".72" stop-color="#4a4a5c"/><stop offset=".86" stop-color="#b47e58"/><stop offset="1" stop-color="#e2ad78"/>
+        </linearGradient>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#ffe1b0" stop-opacity=".9"/><stop offset=".25" stop-color="#f0b27a" stop-opacity=".45"/><stop offset="1" stop-color="#f0b27a" stop-opacity="0"/></radialGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <rect width="1600" height="900" fill="url(#skyG)"/>
+      <g id="stars" opacity=".7"></g>
+      <circle cx="1180" cy="760" r="420" fill="url(#sunG)"/>
+      <g id="world">
+        <path id="farHills" fill="#1c2536" d=""/>
+        <path id="nearHills" fill="#121925" d=""/>
+        <rect x="-200" y="770" width="2000" height="600" fill="#0b1018"/>
+        <rect x="-200" y="780" width="2000" height="40" fill="#171d27"/>
+        <line id="rwyCenter" x1="-200" x2="1800" y1="800" y2="800" stroke="#d9d2c3" stroke-width="3" stroke-dasharray="60 60" opacity=".75"/>
+        <line id="rwyEdgeA" x1="-200" x2="1800" y1="781" y2="781" stroke="#f1c27d" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 90"/>
+        <line id="rwyEdgeB" x1="-200" x2="1800" y1="819" y2="819" stroke="#f1c27d" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 90"/>
+      </g>
+      <g id="clouds" filter="url(#soft)" opacity="0">
+        <ellipse cx="300" cy="600" rx="380" ry="34" fill="#c9c3c0" opacity=".35"/>
+        <ellipse cx="1250" cy="520" rx="460" ry="40" fill="#d8c8b8" opacity=".3"/>
+        <ellipse cx="800" cy="700" rx="520" ry="46" fill="#a9a2a8" opacity=".3"/>
+        <ellipse cx="200" cy="300" rx="300" ry="22" fill="#b9b4bc" opacity=".22"/>
+      </g>
+      <g id="heroPlane"><g transform="translate(-340,-209)" id="heroPlaneInner"></g></g>
+    </svg>
+
+    <div class="t-title" id="tTitle">
+      <p class="eyebrow">A FIELD GUIDE FOR NEW PILOTS</p>
+      <h1><span class="ln"><span>Learn to</span></span><span class="ln"><span><i>fly.</i></span></span></h1>
+      <p class="t-sub">From your first discovery flight to the day an examiner shakes your hand. Scroll to begin your takeoff roll.</p>
+      <div class="t-cue"><span></span>Scroll</div>
+    </div>
+
+    <div class="t-caps">
+      <p data-from=".07" data-to=".27"><span>01</span>Line up and wait. Runway two-seven, cleared for takeoff.</p>
+      <p data-from=".27" data-to=".44"><span>02</span>Full power. Airspeed alive. Fifty-five knots — rotate.</p>
+      <p data-from=".44" data-to=".66"><span>03</span>Positive rate of climb. Pitch for seventy-four knots.</p>
+    </div>
+
+    <div class="t-end" id="tEnd">
+      <h2>Every pilot was once <i>a passenger.</i></h2>
+      <div class="t-end-cta"><a href="#journey" class="btn btn-brass">Begin the path</a><a href="#cockpit" class="btn btn-line">Fly the panel</a></div>
+    </div>
+
+    <div class="t-data" aria-hidden="true">
+      <div><span>IAS</span><b id="dIas">0</b><small>KT</small></div>
+      <div><span>ALT</span><b id="dAlt">0</b><small>FT</small></div>
+      <div><span>PITCH</span><b id="dPitch">0</b><small>°</small></div>
+    </div>
+    <div class="t-bar" aria-hidden="true"><i id="tBar"></i></div>
+  </div>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="light intro">
+  <div class="wrap">
+    <p class="eyebrow">PREFACE</p>
+    <p class="words" id="words">Learning to fly isn't about being fearless or gifted. It is a sequence of small, learnable skills — a checklist, a radio call, a landing — practised until they become your own. This guide lays out that sequence, and lets you touch every part of it.</p>
+    <div class="stats">
+      <div class="rv"><b data-count="16">0</b><span>Minimum age to fly solo in an aeroplane (US)</span></div>
+      <div class="rv" style="--d:.1s"><b data-count="40">0</b><span>Minimum flight hours for a private licence, Part 61</span></div>
+      <div class="rv" style="--d:.2s"><b><span data-count="60">0</span>–<span data-count="75">0</span></b><span>Hours most students actually log before the checkride</span></div>
+      <div class="rv" style="--d:.3s"><b><span data-count="70">0</span>%</b><span>Score required on the 60-question knowledge test</span></div>
+    </div>
+    <p class="note rv">Figures use the US FAA as the example. Requirements differ by country — see <a href="#resources">national authorities</a>.</p>
+  </div>
+</section>
+
+<!-- ================= JOURNEY (horizontal overview) ================= -->
+<section class="dark hscroll" id="journey">
+  <div class="hs-sticky">
+    <div class="hs-head wrap">
+      <div>
+        <p class="eyebrow">CHAPTER I</p>
+        <h2 class="mask"><span>The path to your <i>licence</i></span></h2>
+      </div>
+      <div class="hs-right">
+        <div class="paths" role="tablist" aria-label="Choose a route">
+          <button role="tab" data-path="us">United States</button>
+          <button role="tab" data-path="in">India</button>
+          <button role="tab" data-path="ab">Train abroad</button>
+        </div>
+        <div class="hs-meter" aria-hidden="true">
+          <div class="hs-line"><i id="hsFill"></i><svg id="hsPlane" viewBox="0 0 64 64"><use href="#topview"/></svg></div>
+          <span id="hsCount">01 / 09</span>
+        </div>
+      </div>
+    </div>
+    <p class="hs-sub wrap" id="pathSub"></p>
+    <div class="hs-track" id="hsTrack"></div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY (detail) ================= -->
+<section class="dark detail-sec" id="pathDetail">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">THE FLIGHT PLAN, IN FULL</p>
+      <h3 class="mask"><span>Every step, <i>in detail.</i></span></h3>
+      <div class="d-side rv">
+        <p class="lede" id="pathLede"></p>
+        <div class="paths small" role="tablist" aria-label="Choose a route">
+          <button role="tab" data-path="us">United States</button>
+          <button role="tab" data-path="in">India</button>
+          <button role="tab" data-path="ab">Train abroad</button>
+        </div>
+      </div>
+    </div>
+
+    <dl class="glance" id="glance"></dl>
+    <div class="caution" id="caution" hidden></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="note dark-note" id="pathNote"></p>
+  </div>
+</section>
+
+<!-- ================= FORCES ================= -->
+<section class="light" id="forces">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER II</p>
+      <h2 class="mask"><span>How an aircraft <i>stays aloft</i></span></h2>
+      <p class="lede rv">Four forces in constant negotiation. Adjust power and angle of attack, and watch the airflow, the elevator and the force vectors respond on a typical high-wing trainer.</p>
+    </div>
+
+    <div class="forces rv">
+      <div class="f-stage">
+        <svg viewBox="-330 -210 660 420" class="f-svg" id="fSvg">
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,1 L11,6 L0,11 L3,6 Z" fill="currentColor"/></marker>
+          </defs>
+          <g class="grid" id="fGrid"></g>
+          <g id="flow"></g>
+          <g id="fPlane"><g transform="scale(.6) translate(-395,-115)" id="fPlaneInner"></g></g>
+          <g class="vec v-lift"><line id="vLift" x1="0" y1="0" x2="0" y2="-100" marker-end="url(#arrowHead)"/><text id="tLift">LIFT</text></g>
+          <g class="vec v-weight"><line id="vWeight" x1="0" y1="0" x2="0" y2="100" marker-end="url(#arrowHead)"/><text id="tWeight" x="8" y="122">WEIGHT</text></g>
+          <g class="vec v-thrust"><line id="vThrust" x1="0" y1="0" x2="100" y2="0" marker-end="url(#arrowHead)"/><text id="tThrust">THRUST</text></g>
+          <g class="vec v-drag"><line id="vDrag" x1="0" y1="0" x2="-60" y2="0" marker-end="url(#arrowHead)"/><text id="tDrag">DRAG</text></g>
+          <circle r="5" class="cg"/><text class="cg-t" x="9" y="18">CG</text>
+          <text class="rw" x="300" y="-186" text-anchor="end">RELATIVE WIND ←</text>
+        </svg>
+        <div class="stall" id="stall">STALL — reduce angle of attack</div>
+      </div>
+      <div class="f-ctrl">
+        <label class="rng"><span>Power</span><output id="oThr">60%</output><input type="range" id="thr" min="0" max="100" value="60"></label>
+        <label class="rng"><span>Angle of attack</span><output id="oAoa">4°</output><input type="range" id="aoa" min="-6" max="22" value="4"></label>
+        <div class="f-read">
+          <div><span>Airspeed</span><b id="oSpd">—</b></div>
+          <div><span>Lift / Weight</span><b id="oLw">—</b></div>
+          <div><span>State</span><b id="oState">—</b></div>
+        </div>
+        <p class="f-note" id="fNote"></p>
+        <p class="tiny">Simplified teaching model. Lift acts perpendicular to the relative wind, drag parallel to it, thrust along the aircraft's axis.</p>
+      </div>
+    </div>
+
+    <div class="axes">
+      <div class="axis rv"><svg viewBox="0 0 120 60" class="ax-roll"><use href="#frontview"/></svg><h4>Roll <span>· ailerons</span></h4><p>Turn the yoke; one aileron rises, the other lowers, and the aircraft banks.</p></div>
+      <div class="axis rv" style="--d:.1s"><svg viewBox="0 0 120 60" class="ax-pitch"><g transform="translate(6,8) scale(.18)" id="axSide"></g></svg><h4>Pitch <span>· elevator</span></h4><p>Back pressure raises the nose; forward lowers it. Pitch sets angle of attack.</p></div>
+      <div class="axis rv" style="--d:.2s"><svg viewBox="0 0 120 60" class="ax-yaw"><use href="#topview" x="30" y="0" width="60" height="60"/></svg><h4>Yaw <span>· rudder</span></h4><p>Your feet. Keeps turns coordinated and steers the aircraft on the ground.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COCKPIT ================= -->
+<section class="dark" id="cockpit">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER III</p>
+      <h2 class="mask"><span>The <i>six-pack</i></span></h2>
+      <p class="lede rv">Drag across the panel to fly — up to lower the nose, down to raise it, sideways to bank. Every instrument responds as it would in the aircraft. Tap a gauge to study it.</p>
+    </div>
+    <div class="cockpit rv">
+      <div class="sixpack" id="sixpack">
+        <button class="gauge" data-g="asi"><svg viewBox="-100 -100 200 200" id="gAsi"></svg><span>Airspeed</span></button>
+        <button class="gauge" data-g="ai"><svg viewBox="-100 -100 200 200" id="gAi"></svg><span>Attitude</span></button>
+        <button class="gauge" data-g="alt"><svg viewBox="-100 -100 200 200" id="gAlt"></svg><span>Altimeter</span></button>
+        <button class="gauge" data-g="tc"><svg viewBox="-100 -100 200 200" id="gTc"></svg><span>Turn coord.</span></button>
+        <button class="gauge" data-g="hi"><svg viewBox="-100 -100 200 200" id="gHi"></svg><span>Heading</span></button>
+        <button class="gauge" data-g="vsi"><svg viewBox="-100 -100 200 200" id="gVsi"></svg><span>Vertical speed</span></button>
+      </div>
+      <div class="ck-side">
+        <div class="readouts">
+          <div><span>IAS</span><b id="rIas">110</b></div>
+          <div><span>ALT</span><b id="rAlt">3500</b></div>
+          <div><span>HDG</span><b id="rHdg">360</b></div>
+          <div><span>V/S</span><b id="rVs">0</b></div>
+          <div><span>TURN °/S</span><b id="rRate">0.0</b></div>
+        </div>
+        <div class="ginfo" id="ginfo">
+          <span class="kind">EXERCISE</span>
+          <h4>Hold a standard-rate turn</h4>
+          <p>Bank gently until the turn readout shows 3°/s — a full circle in two minutes. It will light up in brass when you have it. Arrow keys work too.</p>
+        </div>
+        <div class="ck-btns"><button class="btn btn-brass btn-sm ck-arm" id="ckArm">Take the controls</button><button class="btn btn-line btn-sm" id="ckReset">Level the wings</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RADIO ================= -->
+<section class="light" id="radio">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER IV</p>
+      <h2 class="mask"><span>Speaking <i>on frequency</i></span></h2>
+      <p class="lede rv">The radio unsettles nearly every student. It is simply a script, delivered calmly. Learn the alphabet, then the shape of a call.</p>
+    </div>
+    <div class="phon rv" id="phon"></div>
+    <div class="radio">
+      <div class="r-name rv">
+        <h4>Your name, as a pilot says it</h4>
+        <input type="text" id="nameIn" placeholder="Type a name or tail number" maxlength="24" autocomplete="off" autocapitalize="characters">
+        <p class="name-out" id="nameOut">Mike · Alfa · Yankee …</p>
+      </div>
+      <div class="r-build rv" style="--d:.1s">
+        <h4>Compose a call</h4>
+        <div class="rb">
+          <label>Airport<input id="rbApt" value="Springfield"></label>
+          <label>Tail number<input id="rbTail" value="N1234S"></label>
+          <label>ATIS<select id="rbAtis"></select></label>
+          <label>Request<select id="rbReq">
+            <option value="taxi">Taxi, VFR departure</option>
+            <option value="takeoff">Ready for departure</option>
+            <option value="pattern">Closed traffic</option>
+          </select></label>
+          <label class="wide">Position<input id="rbLoc" value="at the flight school ramp"></label>
+        </div>
+        <div class="screen">
+          <div class="screen-top"><span>COM 1</span><b id="rbFac">GROUND</b><b id="rbFreq">121.700</b></div>
+          <p id="rbOut"></p>
+        </div>
+        <ol class="four"><li>Who you are calling</li><li>Who you are</li><li>Where you are</li><li>What you want</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAFETY ================= -->
+<section class="dark" id="safety">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER V</p>
+      <h2 class="mask"><span>Fit to <i>fly?</i></span></h2>
+      <p class="lede rv">Before every flight, pilots run a checklist on themselves. Answer honestly — tap each letter once you're satisfied.</p>
+    </div>
+    <div class="imsafe" id="imsafe">
+      <button class="im rv"><b>I</b><span>Illness</span><small>Any symptoms at all?</small></button>
+      <button class="im rv" style="--d:.05s"><b>M</b><span>Medication</span><small>Anything that could impair me, including over the counter?</small></button>
+      <button class="im rv" style="--d:.1s"><b>S</b><span>Stress</span><small>Pressures at work or home clouding judgement?</small></button>
+      <button class="im rv" style="--d:.15s"><b>A</b><span>Alcohol</span><small>FAA minimum is eight hours, bottle to throttle. Many choose far longer.</small></button>
+      <button class="im rv" style="--d:.2s"><b>F</b><span>Fatigue</span><small>Rested and alert?</small></button>
+      <button class="im rv" style="--d:.25s"><b>E</b><span>Emotion &amp; eating</span><small>Calm, fed and hydrated?</small></button>
+    </div>
+    <p class="verdict" id="verdict">Six checks remaining.</p>
+    <div class="pave">
+      <div class="rv"><h4><b>P</b>ilot</h4><p>IMSAFE, plus: am I current and proficient for <i>this</i> flight?</p></div>
+      <div class="rv" style="--d:.08s"><h4><b>A</b>ircraft</h4><p>Airworthy, fuelled with reserves, performance suited to the runway and load?</p></div>
+      <div class="rv" style="--d:.16s"><h4>En<b>v</b>ironment</h4><p>Weather, terrain, darkness, airspace — the forecast and its trend.</p></div>
+      <div class="rv" style="--d:.24s"><h4><b>E</b>xternal pressures</h4><p>“I need to get home” sits behind many accidents. Always hold a plan B.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COST ================= -->
+<section class="light" id="cost">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER VI</p>
+      <h2 class="mask"><span>What it will <i>truly</i> cost</span></h2>
+      <p class="lede rv">One national average tells you little. Enter your own school's rates.</p>
+    </div>
+    <div class="calc rv">
+      <div class="c-in">
+        <label class="rng cur"><span>Currency</span><input id="cCur" value="$" maxlength="3"></label>
+        <label class="rng"><span>Total flight hours</span><output id="oHrs"></output><input type="range" id="cHrs" min="40" max="100" value="65"></label>
+        <label class="rng"><span>Aircraft, per hour (wet)</span><output id="oAc"></output><input type="range" id="cAc" min="50" max="350" step="5" value="170"></label>
+        <label class="rng"><span>Instructor, per hour</span><output id="oCfi"></output><input type="range" id="cCfi" min="20" max="120" step="5" value="65"></label>
+        <label class="rng"><span>Share of hours with instructor</span><output id="oDual"></output><input type="range" id="cDual" min="50" max="90" value="70"></label>
+        <label class="rng"><span>Ground instruction hours</span><output id="oGnd"></output><input type="range" id="cGnd" min="0" max="60" value="20"></label>
+        <label class="rng"><span>Medical, headset, books, exam fees</span><output id="oExt"></output><input type="range" id="cExt" min="0" max="4000" step="50" value="2000"></label>
+      </div>
+      <div class="c-out">
+        <span class="kicker">Estimated total</span>
+        <b class="total" id="cTotal">—</b>
+        <div class="bar" id="cBar"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i></div>
+        <ul class="legend">
+          <li><i class="k1"></i>Aircraft<b id="lAc"></b></li>
+          <li><i class="k2"></i>Instructor, in flight<b id="lCfi"></b></li>
+          <li><i class="k3"></i>Ground instruction<b id="lGnd"></b></li>
+          <li><i class="k4"></i>Fees &amp; equipment<b id="lExt"></b></li>
+        </ul>
+        <div class="advice">
+          <h4>Spending it wisely</h4>
+          <ul>
+            <li>Fly two or three times a week; long gaps mean paying to relearn.</li>
+            <li>Prepare each lesson on the ground — knowledge is cheap on the sofa and expensive in the air.</li>
+            <li>Chair-fly: rehearse every manoeuvre and checklist at home.</li>
+            <li>Be wary of large prepayments; pay as you go where possible.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note">Default values are illustrative only. Prices vary widely by country, region and aircraft.</p>
+  </div>
+</section>
+
+<!-- ================= MISTAKES ================= -->
+<section class="dark" id="mistakes">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER VII</p>
+      <h2 class="mask"><span>Eight familiar <i>mistakes</i></span></h2>
+      <p class="lede rv">Every student makes them. The good ones correct them early.</p>
+    </div>
+    <ol class="errs" id="errs"></ol>
+  </div>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="light" id="glossary">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER VIII</p>
+      <h2 class="mask"><span>A <i>lexicon</i></span></h2>
+      <p class="lede rv">Aviation speaks largely in acronyms. Search anything you overhear at the airfield.</p>
+    </div>
+    <div class="gloss rv">
+      <input type="search" id="gSearch" placeholder="ATIS, flare, squawk, Hobbs…" autocomplete="off">
+      <dl class="g-list" id="gList"></dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="dark" id="quiz">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER IX</p>
+      <h2 class="mask"><span>An oral <i>examination</i></span></h2>
+      <p class="lede rv">Ten questions drawn from the chapters above.</p>
+    </div>
+    <div class="quiz rv" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<section class="light" id="resources">
+  <div class="wrap">
+    <div class="split-head">
+      <p class="eyebrow">CHAPTER X</p>
+      <h2 class="mask"><span>The <i>library</i></span></h2>
+      <p class="lede rv">Trustworthy, and almost entirely free.</p>
+    </div>
+    <ul class="lib">
+      <li class="rv"><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak" target="_blank" rel="noopener"><span>Handbook</span><b>Pilot's Handbook of Aeronautical Knowledge</b><em>The FAA's free textbook; the backbone of ground school.</em><i>↗</i></a></li>
+      <li class="rv"><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook" target="_blank" rel="noopener"><span>Handbook</span><b>Airplane Flying Handbook</b><em>How each manoeuvre is actually flown.</em><i>↗</i></a></li>
+      <li class="rv"><a href="https://www.faa.gov/training_testing/testing/acs" target="_blank" rel="noopener"><span>Standard</span><b>Airman Certification Standards</b><em>Precisely what the examiner will assess.</em><i>↗</i></a></li>
+      <li class="rv"><a href="https://www.aopa.org/training-and-safety/learn-to-fly" target="_blank" rel="noopener"><span>Guide</span><b>AOPA — Learn to Fly</b><em>Choosing a school, financing, student safety.</em><i>↗</i></a></li>
+      <li class="rv"><a href="https://www.eaa.org/eaa/learn-to-fly" target="_blank" rel="noopener"><span>Community</span><b>EAA — Learn to Fly</b><em>Community, mentoring, comparing certificate types.</em><i>↗</i></a></li>
+      <li class="rv"><a href="https://www.faasafety.gov" target="_blank" rel="noopener"><span>Safety</span><b>FAASafety.gov</b><em>Free courses and seminars through the WINGS programme.</em><i>↗</i></a></li>
+      <li class="rv"><a href="https://aviationweather.gov" target="_blank" rel="noopener"><span>Weather</span><b>AviationWeather.gov</b><em>Practise reading live METARs and TAFs.</em><i>↗</i></a></li>
+      <li class="rv"><a href="https://medxpress.faa.gov" target="_blank" rel="noopener"><span>Medical</span><b>FAA MedXPress</b><em>Begin your medical application before the AME visit.</em><i>↗</i></a></li>
+    </ul>
+    <div class="intl rv">
+      <p>Outside the United States, your rules come from your national authority:</p>
+      <div>
+        <a href="https://www.easa.europa.eu" target="_blank" rel="noopener">EASA · Europe</a>
+        <a href="https://www.caa.co.uk" target="_blank" rel="noopener">CAA · United Kingdom</a>
+        <a href="https://tc.canada.ca/en/aviation" target="_blank" rel="noopener">Transport Canada</a>
+        <a href="https://www.casa.gov.au" target="_blank" rel="noopener">CASA · Australia</a>
+        <a href="https://www.dgca.gov.in" target="_blank" rel="noopener">DGCA · India</a>
+        <a href="https://www.gcaa.gov.ae" target="_blank" rel="noopener">GCAA · UAE</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PASS ================= -->
+<section class="dark" id="pass">
+  <div class="wrap">
+    <div class="split-head center">
+      <p class="eyebrow">FINAL APPROACH</p>
+      <h2 class="mask"><span>Your <i>boarding pass</i></span></h2>
+      <p class="lede rv">Print it. Keep it somewhere you'll see it on the difficult days.</p>
+    </div>
+    <div class="pass-make rv">
+      <input id="passName" placeholder="Your name" maxlength="22" autocomplete="off">
+      <input id="passDate" type="month" aria-label="Target solo month">
+      <button class="btn btn-brass" id="passPrint">Print</button>
+    </div>
+    <div class="bpass rv" id="bpass">
+      <div class="bp-main">
+        <div class="bp-top"><span>FIRST SOLO</span><span>BOARDING PASS</span></div>
+        <div class="bp-route">
+          <div><small>FROM</small><b>GND</b><span>Ground school</span></div>
+          <div class="bp-line"><svg viewBox="0 0 64 64"><use href="#topview"/></svg></div>
+          <div class="r"><small>TO</small><b>SOLO</b><span>First solo flight</span></div>
+        </div>
+        <div class="bp-row">
+          <div><small>PILOT</small><b id="bpName">FUTURE AVIATOR</b></div>
+          <div><small>TARGET</small><b id="bpDate">SOON</b></div>
+          <div><small>SEAT</small><b>LEFT</b></div>
+        </div>
+      </div>
+      <div class="bp-stub"><small>FLIGHT</small><b>FS 001</b><small>CLASS</small><b>STUDENT</b><div class="barcode"></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="dark footer">
+  <div class="wrap">
+    <p class="brand big">First <i>Solo</i></p>
+    <p class="tiny">An educational field guide. It does not replace instruction from a certificated flight instructor, your aircraft's POH, or current regulations from your aviation authority.</p>
+    <a href="#top" class="btn btn-line btn-sm">Return to the runway ↑</a>
+  </div>
+</footer>
+
+<!-- Shared vector definitions -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="acBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4ee"/><stop offset=".55" stop-color="#e4dfd4"/><stop offset="1" stop-color="#b9b2a4"/></linearGradient>
+    <linearGradient id="acWing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf8f3"/><stop offset="1" stop-color="#c3bcae"/></linearGradient>
+    <linearGradient id="acGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4d66"/><stop offset=".6" stop-color="#18222f"/><stop offset="1" stop-color="#0c1219"/></linearGradient>
+    <linearGradient id="acTire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d44"/><stop offset="1" stop-color="#111317"/></linearGradient>
+    <symbol id="topview" viewBox="0 0 64 64">
+      <path d="M32 3c2 0 3 4 3 8v12l26 3v4l-26 2-1 17 9 3v3l-11-1-11 1v-3l9-3-1-17-26-2v-4l26-3V11c0-4 1-8 3-8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="frontview" viewBox="0 0 120 60">
+      <rect x="6" y="20" width="108" height="4" rx="2" fill="currentColor"/>
+      <path d="M50 24 C50 18 70 18 70 24 L68 44 C66 48 54 48 52 44 Z" fill="currentColor"/>
+      <line x1="56" y1="45" x2="42" y2="22" stroke="currentColor" stroke-width="1.5"/><line x1="64" y1="45" x2="78" y2="22" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="57" y="8" width="6" height="14" rx="2" fill="currentColor"/>
+      <circle cx="44" cy="54" r="4" fill="currentColor"/><circle cx="76" cy="54" r="4" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="paths.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>

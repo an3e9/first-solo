@@ -416,13 +416,54 @@ sixpack.addEventListener('pointermove', setTarget);
 sixpack.addEventListener('pointerdown', setTarget);
 sixpack.addEventListener('pointerleave', () => { sim.hover = false; });
 sixpack.addEventListener('pointerup', () => { if (coarse) sim.hover = false; });
-const armBtn = $('#ckArm');
+const armBtn = $('#ckArm'), tiltNote = $('#ckTilt');
+
+/* Phones and tablets: fly by tilting the device. Tip it left or right to bank,
+   towards you to raise the nose, away to lower it. Works upright or sideways. */
+const tilt = { on: false, got: false, zero: null };
+const screenAngle = () => (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (window.orientation || 0);
+function readTilt(e) {
+  if (e.beta == null || e.gamma == null) return null;
+  const a = ((screenAngle() % 360) + 360) % 360;
+  if (a === 90) return { bank: e.beta, pitch: -e.gamma };
+  if (a === 270) return { bank: -e.beta, pitch: e.gamma };
+  if (a === 180) return { bank: -e.gamma, pitch: -e.beta };
+  return { bank: e.gamma, pitch: e.beta };
+}
+function onTilt(e) {
+  if (!tilt.on) return;
+  const r = readTilt(e); if (!r) return;
+  tilt.got = true;
+  if (tilt.zero === null) tilt.zero = r.pitch;                    // however you are holding it now is "level"
+  sim.tBank = clamp(r.bank * 1.3, -40, 40);
+  sim.tPitch = clamp((r.pitch - tilt.zero) * .45, -12, 12);
+  sim.hover = true;
+}
+addEventListener('deviceorientation', onTilt);
+const recentre = () => { tilt.zero = null; };
+if (screen.orientation) screen.orientation.addEventListener('change', recentre); else addEventListener('orientationchange', recentre);
+async function startTilt() {
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      if (await DeviceOrientationEvent.requestPermission() !== 'granted') throw new Error('denied');
+    }
+    tilt.on = true; tilt.got = false; tilt.zero = null;
+    tiltNote.textContent = 'Tilt your phone to fly: tip it left or right to bank, towards you to climb, away to descend.';
+    setTimeout(() => { if (tilt.on && !tilt.got) { tilt.on = false; tiltNote.textContent = 'Tilt is not available here, so drag your finger across the instruments to fly.'; } }, 1500);
+  } catch (err) {
+    tiltNote.textContent = 'Motion access was not allowed, so drag your finger across the instruments to fly.';
+  }
+}
 armBtn.addEventListener('click', () => {
   armed = !armed; sixpack.classList.toggle('armed', armed);
   armBtn.textContent = armed ? 'Release controls' : 'Take the controls';
   if (armed) sixpack.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (coarse) {
+    if (armed) startTilt();
+    else { tilt.on = false; sim.hover = false; tiltNote.textContent = ''; }
+  }
 });
-$('#ckReset').addEventListener('click', () => { sim.tPitch = sim.tBank = 0; sim.hover = false; });
+$('#ckReset').addEventListener('click', () => { sim.tPitch = sim.tBank = 0; sim.hover = false; recentre(); });
 addEventListener('keydown', e => {
   const r = $('#cockpit').getBoundingClientRect();
   if (r.top > innerHeight || r.bottom < 0) return;

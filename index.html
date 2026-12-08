@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,10 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=16">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b1018'/><path d='M50 14 L56 44 L88 56 L88 62 L56 56 L54 78 L64 84 L64 88 L50 85 L36 88 L36 84 L46 78 L44 56 L12 62 L12 56 L44 44 Z' fill='%23b8955a'/></svg>">
 </head>
 <body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <canvas class="ld-plane" id="ldCanvas" aria-hidden="true"></canvas>
+  <div class="ld-in">
+    <div><p class="ld-eyebrow">FIRST SOLO &middot; HANGAR ONE</p>
+    <p class="ld-title">Building <i>your aircraft</i></p></div>
+    <div class="ld-row"><span id="ldMsg">Opening the hangar</span><b id="ldPct">00</b></div>
+  </div>
+</div>
+<script>setTimeout(function(){document.documentElement.classList.remove('is-loading')},9000)</script>
 
 <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -27,6 +37,9 @@
     <a href="#cost">Cost</a>
     <a href="#quiz">Quiz</a>
   </nav>
+  <button class="sky-btn" id="skyToggle" type="button" aria-pressed="false" aria-label="Switch to morning" title="Switch to morning">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><g class="ic-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+  </button>
   <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </header>
 
@@ -42,47 +55,21 @@
 <!-- ================= TAKEOFF (scroll-scrubbed) ================= -->
 <section class="takeoff dark" id="takeoff">
   <div class="stage">
-    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#070b13"/><stop offset=".45" stop-color="#16223a"/>
-          <stop offset=".72" stop-color="#4a4a5c"/><stop offset=".86" stop-color="#b47e58"/><stop offset="1" stop-color="#e2ad78"/>
-        </linearGradient>
-        <radialGradient id="sunG"><stop offset="0" stop-color="#ffe1b0" stop-opacity=".9"/><stop offset=".25" stop-color="#f0b27a" stop-opacity=".45"/><stop offset="1" stop-color="#f0b27a" stop-opacity="0"/></radialGradient>
-        <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
-      </defs>
-      <rect width="1600" height="900" fill="url(#skyG)"/>
-      <g id="stars" opacity=".7"></g>
-      <circle cx="1180" cy="760" r="420" fill="url(#sunG)"/>
-      <g id="world">
-        <path id="farHills" fill="#1c2536" d=""/>
-        <path id="nearHills" fill="#121925" d=""/>
-        <rect x="-200" y="770" width="2000" height="600" fill="#0b1018"/>
-        <rect x="-200" y="780" width="2000" height="40" fill="#171d27"/>
-        <line id="rwyCenter" x1="-200" x2="1800" y1="800" y2="800" stroke="#d9d2c3" stroke-width="3" stroke-dasharray="60 60" opacity=".75"/>
-        <line id="rwyEdgeA" x1="-200" x2="1800" y1="781" y2="781" stroke="#f1c27d" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 90"/>
-        <line id="rwyEdgeB" x1="-200" x2="1800" y1="819" y2="819" stroke="#f1c27d" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 90"/>
-      </g>
-      <g id="clouds" filter="url(#soft)" opacity="0">
-        <ellipse cx="300" cy="600" rx="380" ry="34" fill="#c9c3c0" opacity=".35"/>
-        <ellipse cx="1250" cy="520" rx="460" ry="40" fill="#d8c8b8" opacity=".3"/>
-        <ellipse cx="800" cy="700" rx="520" ry="46" fill="#a9a2a8" opacity=".3"/>
-        <ellipse cx="200" cy="300" rx="300" ry="22" fill="#b9b4bc" opacity=".22"/>
-      </g>
-      <g id="heroPlane"><g transform="translate(-340,-209)" id="heroPlaneInner"></g></g>
-    </svg>
+    <canvas id="airport" class="scene" aria-hidden="true"></canvas>
+    <div class="t-scrim" aria-hidden="true"></div>
+
 
     <div class="t-title" id="tTitle">
       <p class="eyebrow">A FIELD GUIDE FOR NEW PILOTS</p>
       <h1><span class="ln"><span>Learn to</span></span><span class="ln"><span><i>fly.</i></span></span></h1>
-      <p class="t-sub">From your first discovery flight to the day an examiner shakes your hand. Scroll to begin your takeoff roll.</p>
+      <p class="t-sub">From your first discovery flight to the day an examiner shakes your hand. Scroll to approach the field.</p>
       <div class="t-cue"><span></span>Scroll</div>
     </div>
 
     <div class="t-caps">
-      <p data-from=".07" data-to=".27"><span>01</span>Line up and wait. Runway two-seven, cleared for takeoff.</p>
-      <p data-from=".27" data-to=".44"><span>02</span>Full power. Airspeed alive. Fifty-five knots — rotate.</p>
-      <p data-from=".44" data-to=".66"><span>03</span>Positive rate of climb. Pitch for seventy-four knots.</p>
+      <p data-from=".07" data-to=".27"><span>01</span>Somewhere tonight, a runway is lit and waiting.</p>
+      <p data-from=".27" data-to=".46"><span>02</span>Landing lights hang in the sky, one behind another, all the way down the glideslope.</p>
+      <p data-from=".46" data-to=".64"><span>03</span>One runway for arrivals, one for departures, and a quiet voice in the tower keeping them apart.</p>
     </div>
 
     <div class="t-end" id="tEnd">
@@ -91,9 +78,7 @@
     </div>
 
     <div class="t-data" aria-hidden="true">
-      <div><span>IAS</span><b id="dIas">0</b><small>KT</small></div>
-      <div><span>ALT</span><b id="dAlt">0</b><small>FT</small></div>
-      <div><span>PITCH</span><b id="dPitch">0</b><small>°</small></div>
+      <div><span>LOCAL</span><b id="dLocal">--:--</b><small>HRS</small></div>
     </div>
     <div class="t-bar" aria-hidden="true"><i id="tBar"></i></div>
   </div>
@@ -486,7 +471,8 @@
   </defs>
 </svg>
 
-<script src="paths.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="airport.js?v=25"></script>
+<script src="paths.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

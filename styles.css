@@ -18,8 +18,8 @@
   --pad:clamp(1.25rem,4vw,3rem);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.65;background:var(--ink);color:var(--on-dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:106.25%}
+body{margin:0;font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.65;background:var(--ink);color:var(--on-dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 img,svg{display:block}
 a{color:inherit}
 h1,h2,h3,h4{margin:0;font-weight:400}
@@ -646,3 +646,79 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .bpass,.bpass *{visibility:visible}
   .bpass{position:absolute;left:0;top:0;width:100%;opacity:1!important;transform:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ==========================================================
+   AIRFIELD SCENE · LOADER · NIGHT / MORNING
+   ========================================================== */
+.scene{display:block}
+.takeoff{transition:color 2.4s var(--ease)}
+.t-scrim{position:absolute;inset:0;pointer-events:none;z-index:1}
+.t-scrim::before,.t-scrim::after{content:"";position:absolute;inset:0;transition:opacity 2.6s var(--ease)}
+.t-scrim::before{background:radial-gradient(42% 30% at 100% 100%,rgba(3,5,10,.6),transparent),linear-gradient(90deg,rgba(3,5,10,.6),rgba(3,5,10,.16) 36%,transparent 54%)}
+.t-scrim::after{background:radial-gradient(42% 30% at 100% 100%,rgba(250,245,236,.7),transparent),linear-gradient(90deg,rgba(250,245,236,.72),rgba(250,245,236,.2) 36%,transparent 54%);opacity:0}
+.takeoff.day .t-scrim::before{opacity:0}
+.takeoff.day .t-scrim::after{opacity:1}
+.t-end{background:radial-gradient(closest-side,rgba(3,5,10,.55),transparent);transition:background 2.4s}
+.takeoff.day .t-end{background:radial-gradient(closest-side,rgba(250,245,236,.7),transparent)}
+
+/* morning type */
+.t-sub,.t-data b,.t-data small,.t-bar,.takeoff .eyebrow,.t-caps span,.t-data span,.takeoff h1 i,.takeoff h2 i{transition:color 2.4s var(--ease),background 2.4s var(--ease)}
+.takeoff.day{color:var(--on-light)}
+.takeoff.day .t-sub{color:var(--on-light-2)}
+.takeoff.day .t-data b{color:var(--on-light)}
+.takeoff.day .t-data small{color:var(--on-light-2)}
+.takeoff.day .t-bar{background:var(--hair-l)}
+.takeoff.day .eyebrow,.takeoff.day .t-caps span,.takeoff.day .t-data span,.takeoff.day .t-cue,.takeoff.day h1 i,.takeoff.day h2 i{color:#86652f}
+.takeoff.day .t-cue span{background:linear-gradient(#86652f,transparent)}
+.takeoff.day .btn-line:hover{background:var(--on-light);color:var(--ivory);border-color:var(--on-light)}
+
+
+/* loader */
+html.is-loading{overflow:hidden}
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(90% 80% at 50% 55%,#111a2a,#05080f 75%);transition:opacity 1.5s var(--ease),visibility 1.5s;animation:ldFail .01s 9s forwards}
+.loader.done{opacity:0;visibility:hidden}
+@keyframes ldFail{to{opacity:0;visibility:hidden}}
+.ld-in{text-align:center;color:var(--on-dark);padding:0 var(--pad);transition:transform 1.5s var(--ease),opacity 1.2s var(--ease)}
+.loader.done .ld-in{transform:translateY(-28px);opacity:0}
+.ld-eyebrow{font-family:var(--mono);font-size:.64rem;letter-spacing:.36em;color:var(--brass);margin:0 0 1.3rem}
+.ld-title{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1;margin:0 0 2.4rem;letter-spacing:-.01em}
+.ld-title i{color:var(--brass)}
+.ld-row{display:flex;justify-content:space-between;gap:2rem;width:min(430px,82vw);margin:0 auto;font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-2)}
+.ld-row b{color:var(--on-dark);font-weight:400;font-variant-numeric:tabular-nums}
+
+@media (max-width:720px){
+  .t-scrim::before{background:linear-gradient(0deg,rgba(3,5,10,.6),transparent 22%),linear-gradient(180deg,rgba(3,5,10,.65),rgba(3,5,10,.2) 45%,transparent 60%)}
+  .t-scrim::after{background:linear-gradient(0deg,rgba(250,245,236,.7),transparent 22%),linear-gradient(180deg,rgba(250,245,236,.78),rgba(250,245,236,.3) 45%,transparent 60%)}
+  .t-data{gap:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){.loader{transition-duration:.3s}}
+
+@media (max-width:920px){body.sky-day:not(.scrolled):not(.menu-open) .nav{color:var(--on-light)}body.sky-day:not(.scrolled):not(.menu-open) .nav-toggle span{background:var(--on-light)}.nav{transition:background .4s,color 2s}}
+
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 55%,transparent 55%,rgba(2,3,8,.45));transition:opacity 2.4s var(--ease)}
+.takeoff.day .stage::after{opacity:.3}
+
+/* night / morning switch in the header */
+.nav{gap:1rem}
+.nav nav{margin-left:auto}
+.sky-btn{margin-right:-.6rem;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:inherit;cursor:pointer;transition:transform .5s var(--ease)}
+.nav nav+.sky-btn{margin-left:1.2rem}
+.sky-btn:hover{transform:rotate(-12deg)}
+.sky-btn svg{width:19px;height:19px;overflow:visible}
+.sky-btn .ic-moon{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;transition:opacity .6s,transform .9s var(--ease);transform-origin:12px 12px}
+.sky-btn .ic-sun{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;opacity:0;transform:rotate(-90deg) scale(.6);transform-origin:12px 12px;transition:opacity .6s,transform .9s var(--ease)}
+body.sky-day .sky-btn .ic-moon{opacity:0;transform:rotate(90deg) scale(.6)}
+body.sky-day .sky-btn .ic-sun{opacity:1;transform:none}
+@media (max-width:920px){.nav nav+.sky-btn{margin-left:auto}.sky-btn{margin-right:.1rem}}
+
+/* loader: a 3D aircraft assembled on a turntable */
+.ld-plane{position:absolute;inset:0;width:100%;height:100%;display:block}
+.loader .ld-in{position:relative;z-index:1;align-self:stretch;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(4.5rem,13vh,8rem) var(--pad) clamp(2.5rem,9vh,5rem);pointer-events:none}
+.loader .ld-title{margin-bottom:0}
+.loader.built .ld-row b{color:#86ffb8}
+
+/* short, wide windows: keep the hero title clear of the header */
+@media (max-height:680px) and (min-width:721px){.t-title h1{font-size:clamp(3rem,15vh,9.5rem);margin-bottom:1rem}.t-sub{margin-bottom:1.4rem}}
+.loader.go .ld-eyebrow,.loader.go .ld-title,.loader.go .ld-row{opacity:0;transition:opacity .7s var(--ease)}
+.loader.go .ld-in{transform:none}
+.ld-plane{overflow:visible}

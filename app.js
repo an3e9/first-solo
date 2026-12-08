@@ -45,7 +45,6 @@ function aircraft(reg = 'N172FS') {
   <circle class="ac-beacon" cx="72" cy="21" r="2.6"/>
 </g>`;
 }
-$('#heroPlaneInner').innerHTML = aircraft();
 $('#fPlaneInner').innerHTML = aircraft();
 $('#axSide').innerHTML = `<g class="pi">${aircraft('')}</g>`;
 
@@ -80,58 +79,16 @@ $$('[data-count]').forEach(el => cio.observe(el));
 /* ==========================================================
    TAKEOFF — scroll-scrubbed scene
    ========================================================== */
-const takeoff = $('#takeoff'), scene = $('.scene');
-const heroPlane = $('#heroPlane'), heroElev = $('#heroPlane .ac-elev');
-const world = $('#world'), clouds = $('#clouds');
-const rwy = ['#rwyCenter', '#rwyEdgeA', '#rwyEdgeB'].map(s => $(s));
-const caps = $$('.t-caps p'), tTitle = $('#tTitle'), tEnd = $('#tEnd');
-const dIas = $('#dIas'), dAlt = $('#dAlt'), dPitch = $('#dPitch'), tBar = $('#tBar');
+const takeoff = $('#takeoff');
+const caps = $$('.t-caps p'), tTitle = $('#tTitle'), tEnd = $('#tEnd'), tBar = $('#tBar');
 
-// hills & stars
-function hills(base, amp, seed) {
-  let d = `M-300,900 L-300,${base}`;
-  for (let x = -300; x <= 2600; x += 40) {
-    const y = base - amp * (Math.sin(x / 210 + seed) * .55 + Math.sin(x / 97 + seed * 2) * .25 + Math.sin(x / 530 + seed * 3) * .6);
-    d += ` L${x},${y.toFixed(1)}`;
-  }
-  return d + ' L2600,900 Z';
-}
-$('#farHills').setAttribute('d', hills(712, 46, 1.3));
-$('#nearHills').setAttribute('d', hills(750, 22, 4.1));
-const starG = $('#stars');
-for (let i = 0; i < 90; i++) {
-  const c = document.createElementNS(NS, 'circle');
-  c.setAttribute('cx', Math.random() * 1600); c.setAttribute('cy', Math.random() * 420);
-  c.setAttribute('r', Math.random() < .12 ? 1.4 : .8); c.setAttribute('fill', '#e8e3d8');
-  c.setAttribute('opacity', (.3 + Math.random() * .6).toFixed(2));
-  starG.appendChild(c);
-}
-
+// The airfield itself is drawn by airport.js; this drives the words over it.
 let heroAlt = 0;
 function updateTakeoff() {
   const r = takeoff.getBoundingClientRect();
   const s = clamp(-r.top / (r.height - innerHeight));
+  if (window.Airport) Airport.set(s, r.bottom > 0 && r.top < innerHeight);
   if (r.bottom < 0) return s;
-  // visible region of the slice-scaled 1600×900 scene
-  const W = scene.clientWidth, H = scene.clientHeight;
-  const sc = Math.max(W / 1600, H / 900), visW = W / sc, x0 = 800 - visW / 2;
-  const base = clamp(visW / 1600 * 1.25, .34, 1.15) * (isPhone() ? 1.15 : 1);
-
-  const roll = s < .42 ? 1800 * Math.pow(s / .42, 2) : 1800 + (s - .42) * 9000;
-  rwy.forEach((l, i) => l.style.strokeDashoffset = roll * (i ? 1 : 1));
-  const pitch = s < .36 ? 0 : s < .48 ? 10 * smooth((s - .36) / .12) : lerp(10, 8, clamp((s - .48) / .5));
-  const climb = clamp((s - .44) / .56), ce = Math.pow(climb, 1.6);
-  const px = x0 + visW * (isPhone() ? .5 : .36) + visW * (isPhone() ? .18 : .5) * Math.pow(climb, 1.3);
-  const py = 800 - ce * 560;
-  const k = base * (1 - .4 * ce);
-  heroPlane.setAttribute('transform', `translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${-pitch.toFixed(2)}) scale(${k.toFixed(3)})`);
-  heroElev.setAttribute('transform', `rotate(${(pitch * 1.6).toFixed(1)} 75 101)`);
-  world.setAttribute('transform', `translate(${(-roll * .015 % 400).toFixed(1)},${(ce * 320).toFixed(1)})`);
-  $('#farHills').setAttribute('transform', `translate(${(-roll * .01).toFixed(1)},0)`);
-  $('#nearHills').setAttribute('transform', `translate(${(-roll * .025).toFixed(1)},0)`);
-  clouds.setAttribute('opacity', clamp(climb * 1.4).toFixed(2));
-  clouds.setAttribute('transform', `translate(${(-roll * .04 % 800).toFixed(1)},${((1 - climb) * 240).toFixed(1)})`);
-
   tTitle.style.opacity = clamp(1 - s / .06);
   tTitle.style.transform = `translateY(calc(${isPhone() ? '0%' : '-58%'} - ${s * 900}px))`;
   caps.forEach(p => {
@@ -142,12 +99,7 @@ function updateTakeoff() {
   const endT = clamp((s - .72) / .12);
   tEnd.style.opacity = endT; tEnd.style.transform = `translateY(${(1 - endT) * 30}px)`;
   tEnd.classList.toggle('live', endT > .5);
-
-  const ias = s < .42 ? 57 * Math.pow(s / .42, .85) : 57 + 17 * climb;
-  heroAlt = ce * 1500;
-  dIas.textContent = Math.round(ias);
-  dAlt.textContent = Math.round(heroAlt / 10) * 10;
-  dPitch.textContent = pitch.toFixed(0);
+  heroAlt = smooth(clamp((s - .58) / .42)) * 1500;
   tBar.style.transform = `scaleX(${s})`;
   return s;
 }
